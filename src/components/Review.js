@@ -27,7 +27,7 @@ function ReviewsSection() {
 
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', p: 4 }}>
-      <Typography variant="h4" sx={{ width: '100%', mb: 3, textAlign: 'center' }}>
+      <Typography variant="h4" sx={{ width: '100%', mb: 3, textAlign: 'center', fontWeight:'bold'}}>
         What Our Customers Say
       </Typography>
       {reviews.map((r, index) => (
