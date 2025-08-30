@@ -5,74 +5,85 @@ import {
   Grid,
   Paper,
   Container,
+  styled,
 } from '@mui/material';
-import aboutImage from './car1.jpg'; // Replace with your local image
+import {
+  DriveEta, // Car icon
+  Euro, // Money icon (or AttachMoney if preferred)
+  CalendarMonth, // Calendar/Booking icon
+  SupportAgent, // Support icon
+} from '@mui/icons-material';
+
+// Styled component for the feature cards with hover animation
+const StyledPaper = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(3),
+  height: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'flex-start', // Align content to the top
+  alignItems: 'center', // Center items horizontally
+  textAlign: 'center',
+  cursor: 'pointer',
+  borderRadius: theme.shape.borderRadius, // Use MUI's default border-radius
+  transition: 'transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out',
+  '&:hover': {
+    transform: 'translateY(-8px)', // Slightly less lift than before
+    boxShadow: theme.shadows[8], // Medium shadow on hover
+  },
+}));
+
+// Feature data with relevant icons for a car rental website
+const features = [
+  {
+    title: 'Wide Vehicle Range',
+    description: 'Economy se luxury tak, SUV se sedan tak, har safar ke liye gaadiyan uplabdh hain.', // Hindi translation
+    icon: <DriveEta color="primary" sx={{ fontSize: 60, mb: 2 }} />, // Larger icon
+  },
+  {
+    title: 'Transparent Pricing',
+    description: 'Koi hidden charges nahi. Hamari rates saaf aur seedhi hain.', // Hindi translation
+    icon: <Euro color="primary" sx={{ fontSize: 60, mb: 2 }} />, // Larger icon
+  },
+  {
+    title: 'Easy Booking',
+    description: 'Apni pasand ki gaadi kuch hi clicks mein book karein, online aur tez.', // Hindi translation
+    icon: <CalendarMonth color="primary" sx={{ fontSize: 60, mb: 2 }} />, // Larger icon
+  },
+  {
+    title: '24/7 Support',
+    description: 'Apki madad ke liye hum hamesha uplabdh hain, din ho ya raat.', // Hindi translation
+    icon: <SupportAgent color="primary" sx={{ fontSize: 60, mb: 2 }} />, // Larger icon
+  },
+];
 
 const About = () => {
   return (
-    <Container sx={{ py: 6 }}>
-      <Grid container spacing={4} alignItems="center">
-        {/* Image Side */}
-        <Grid item xs={12} md={6}>
-          <Box
-            component="img"
-            src={aboutImage}
-            alt="About DriveEasy Rentals"
-            sx={{
-              width: '100%',
-              borderRadius: 2,
-              boxShadow: 3,
-              objectFit: 'cover',
-              maxHeight: 400,
-            }}
-          />
-        </Grid>
+    <Container sx={{ py: 8 }}>
+      <Typography
+        variant="h3"
+        fontWeight="bold"
+        gutterBottom
+        textAlign="center"
+        color="text.primary" // Heading ka color black
+        sx={{ mb: 6 }} // Margin bottom for spacing
+      >
+        About Us
+      </Typography>
 
-        {/* Text Side */}
-        <Grid item xs={12} md={6}>
-          <Typography variant="h4" fontWeight="bold" gutterBottom>
-            About Us
-          </Typography>
-
-          <Typography variant="body1" color="textSecondary" paragraph>
-            Welcome to <strong>DriveEasy Rentals</strong>, your go-to destination
-            for premium and affordable car rentals. Whether you're planning a
-            weekend getaway, business trip, or just need a ride, we've got the perfect
-            vehicle for you.
-          </Typography>
-
-          <Grid container spacing={2}>
-            {[
-              {
-                title: 'Wide Vehicle Range',
-                description: 'Economy, premium, and SUV options available.',
-              },
-              {
-                title: 'Best Pricing',
-                description: 'Clear daily rates with no hidden charges.',
-              },
-              {
-                title: 'Instant Booking',
-                description: 'Reserve your ride online in under 2 minutes.',
-              },
-              {
-                title: '24/7 Roadside Support',
-                description: 'We’re with you on every mile of your journey.',
-              },
-            ].map((feature, index) => (
-              <Grid item xs={12} sm={6} key={index}>
-                <Paper elevation={2} sx={{ padding: 2, height: '100%' }}>
-                  <Typography variant="subtitle1" fontWeight="bold">
-                    {feature.title}
-                  </Typography>
-                  <Typography variant="body2" color="textSecondary">
-                    {feature.description}
-                  </Typography>
-                </Paper>
-              </Grid>
-            ))}
+      <Grid container spacing={4} justifyContent="center">
+        {features.map((feature, index) => (
+          <Grid item xs={12} sm={6} md={3} key={index}>
+            <StyledPaper elevation={2}>
+              {feature.icon}
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                {feature.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {feature.description}
+              </Typography>
+            </StyledPaper>
           </Grid>
-        </Grid>
+        ))}
       </Grid>
     </Container>
   );
